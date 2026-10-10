@@ -45,7 +45,7 @@ function renderTodo() {
     todoList.innerHTML="";
     todos.forEach(function (todo) {
         addTodo(todo);
-
+//g
 
     })
 }
