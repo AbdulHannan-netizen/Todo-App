@@ -75,9 +75,18 @@ todoList.addEventListener("click",(e)=>{
     let action = btn?.dataset.action;
     let id = li?.dataset?.id
     let checkbox = e.target.closest('input[type="checkbox"]');
-    
+
     if(action === "edit"){
         console.log("editing...");
+       
+        let currentTodo = todos.find((todo) =>{
+        
+            if(todo.id === Number(id)){
+                return todo;
+            }
+        })
+        console.log(currentTodo);
+        todoInput.value = currentTodo.text;
         
     }
     if(action === "delete"){
