@@ -16,25 +16,53 @@ let todos = [
         isCompleted : false
     }]
 
+let editTodoId = null;
+
 
 const todoForm = document.querySelector("#todo-form");
 const todoInput = document.querySelector("#todo-input");
 const todoList = document.querySelector("#todo-list");
-
+const formBtn = document.querySelector("#form-btn");
+const taskCount = document.querySelector("#task-count");
+const completeCount = document.querySelector("#complete-count");
 
 todoForm.addEventListener('submit', (e) => {
     e.preventDefault();
-    console.log( Date.now());
+    // console.log( Date.now());
 
-    const todoValue = todoInput.value;
-    
-    let newTodo = {
+    const todoValue = todoInput.value.trim();
+    if(!todoValue){
+        return;
+    }
+
+
+    if(editTodoId){
+        
+        todos=todos.map((todo) => {
+            if(todo.id === Number(editTodoId)){
+                return{
+                    ...todo,
+                    text: todoValue
+                }
+            }
+            return todo;
+        })
+        renderTodo();
+        editTodoId = null;
+        formBtn.textContent = "Add"
+    }
+    else{
+        let newTodo = {
         id : Date.now(),
         text:todoValue,
         isCompleted : false
     }
     todos.push(newTodo);
     addTodo(newTodo);
+
+    }
+    renderTodo();
+   
     todoInput.value="";
 
 
@@ -48,6 +76,8 @@ function renderTodo() {
 //g
 
     })
+    taskCount.textContent = `TASK(${todos.length})`;
+    completeCount.textContent = `COMPLETED : ${todos.filter((todo) => todo.isCompleted).length}`
 }
 renderTodo();
 
@@ -55,11 +85,11 @@ function addTodo(todo) {
     const li = document.createElement("li");
     // li.textContent = todo.text;
     li.dataset.id= todo.id;
-    li.className ="flex gap=2 border border-slate-300 p-4 rounded-xl ";
+    li.className =`flex gap=2 border border-slate-300 p-4 rounded-xl ${todo.isCompleted ?"bg-yellow-100":""}`;
     li.innerHTML = `
           
-                <input data-id=${todo.id} type="checkbox" ${todo.isCompleted===true ? "checked":""}>
-                <p class="flex-1 ml-2">${todo.text}</p>
+                <input data-action="toggle" data-id=${todo.id} type="checkbox" ${todo.isCompleted===true ? "checked":""}>
+                <p class="flex-1 ml-2 ${todo.isCompleted ? "line-through text-red-400" : ""}" >${todo.text}</p>
                 <div class="flex gap-2">
                     <button data-action="edit" data-id=${todo.id} >Edit</button>
                     <button data-action="delete" data-id=${todo.id} >Delete</button>
@@ -72,28 +102,21 @@ function addTodo(todo) {
 todoList.addEventListener("click",(e)=>{
     let li = e.target.closest("li");
     let btn = e.target.closest("button");
-    let action = btn?.dataset.action;
+    let action = e.target.dataset.action;
     let id = li?.dataset?.id
     let checkbox = e.target.closest('input[type="checkbox"]');
 
     if(action === "edit"){
         console.log("editing...");
        
-        let currentTodo = todos.find((todo) =>{
-        
-            if(todo.id === Number(id)){
-                return todo;
-            }
-        })
-        console.log(currentTodo);
-        todoInput.value = currentTodo.text;
+        startEdit(id);
         
     }
     if(action === "delete"){
         deleteTodo(e,id);
     }
     console.log(todos.id);
-    if(checkbox){
+    if(action === "toggle"){
         console.log("toggling..");
         todos = todos.map((todo) =>{
             if(todo.id === Number(id)){
@@ -105,8 +128,10 @@ todoList.addEventListener("click",(e)=>{
             }
             return todo;
         })
-        console.log(todos);
+
+        
     }
+    renderTodo();
     
 })
 
@@ -119,4 +144,16 @@ function deleteTodo(e,id){
             }
         })
         // renderTodo();
+}
+
+function startEdit(id){
+    editTodoId = id;
+    let currentTodo = todos.find((todo) =>{
+        
+            if(todo.id === Number(id)){
+                return todo;
+            }
+        })
+        todoInput.value = currentTodo.text;
+        formBtn.textContent = "Update";
 }

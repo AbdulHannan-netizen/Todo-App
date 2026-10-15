@@ -10,18 +10,18 @@
 <body class="bg-slate-100">
     <div class="bg-white max-w-md mx-auto rounded-lg  pt-0 m-2">
         <div class="bg-indigo-500 text-white p-5 rounded-t-lg">
-            <h1>Tdodo App</h1>
+            <h1>Todo App</h1>
         </div>
         <div class="p-5">
             <form action="" id="todo-form" class="flex gap-5">
             
-                <input required id="todo-input" placeholder="Enter task decription..." class="border border-black flex-1 p-2" type="text">
-                <button class="px-5 text-white py-3 bg-violet-700">Add</button>
+                <input id="todo-input" placeholder="Enter task decription..." class="border border-black flex-1 p-2" type="text">
+                <button id="form-btn" class="px-5 text-white py-3 bg-violet-700">Add</button>
 
         </form>
         <div class="flex justify-between pt-6 pb-1 text-xs border-b border-black">
-            <p>TASK (1)</p>
-            <p>COMPLETED : 1</p>
+            <p id="task-count">TASK (1)</p>
+            <p id="complete-count">COMPLETED : 1</p>
         </div>
         <ul class="py-5 flex flex-col gap-3" id="todo-list">
       
