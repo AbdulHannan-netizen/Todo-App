@@ -85,14 +85,14 @@ function addTodo(todo) {
     const li = document.createElement("li");
     // li.textContent = todo.text;
     li.dataset.id= todo.id;
-    li.className =`flex gap=2 border border-slate-300 p-4 rounded-xl ${todo.isCompleted ?"bg-yellow-100":""}`;
+    li.className =`flex gap=2 border border-slate-300 p-4 rounded-xl ${todo.isCompleted ?"bg-blue-50":""}`;
     li.innerHTML = `
           
                 <input data-action="toggle" data-id=${todo.id} type="checkbox" ${todo.isCompleted===true ? "checked":""}>
-                <p class="flex-1 ml-2 ${todo.isCompleted ? "line-through text-red-400" : ""}" >${todo.text}</p>
+                <p class="flex-1 ml-2 max-w-60 overflow-x-scroll scrollbar-none ${todo.isCompleted ? "line-through text-red-400" : ""}" >${todo.text}</p>
                 <div class="flex gap-2">
-                    <button data-action="edit" data-id=${todo.id} >Edit</button>
-                    <button data-action="delete" data-id=${todo.id} >Delete</button>
+                    <button class="text-yellow-500 ml-2 bg-yellow-50 pr-2 pl-2 rounded-md " data-action="edit" data-id=${todo.id} >Edit</button>
+                    <button class="text-pink-500 bg-pink-50 pr-2 pl-2 rounded-md " data-action="delete" data-id=${todo.id} >Delete</button>
                 </div>
             `;
     todoList.append(li);
@@ -156,4 +156,5 @@ function startEdit(id){
         })
         todoInput.value = currentTodo.text;
         formBtn.textContent = "Update";
+        todoInput.focus();
 }
