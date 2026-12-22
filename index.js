@@ -1,20 +1,5 @@
 
-let todos = [
-    {
-        id: Date.now()+1,
-        text: "Go to Gym",
-        isCompleted: false
-    }, 
-    {
-        id: Date.now()+2,
-        text: "Revision Web Dev",
-        isCompleted: true
-    }, 
-    {
-        id: Date.now()+3,
-        text : "Take class",
-        isCompleted : false
-    }]
+let todos = JSON.parse(localStorage.getItem("todos") ) || [];
 
 let editTodoId = null;
 
@@ -47,9 +32,10 @@ todoForm.addEventListener('submit', (e) => {
             }
             return todo;
         })
-        renderTodo();
+        
         editTodoId = null;
         formBtn.textContent = "Add"
+        localStorage.setItem("todos",JSON.stringify(todos))
     }
     else{
         let newTodo = {
@@ -58,8 +44,9 @@ todoForm.addEventListener('submit', (e) => {
         isCompleted : false
     }
     todos.push(newTodo);
+    
     addTodo(newTodo);
-
+    localStorage.setItem("todos",JSON.stringify(todos))
     }
     renderTodo();
    
@@ -128,6 +115,7 @@ todoList.addEventListener("click",(e)=>{
             }
             return todo;
         })
+        localStorage.setItem("todos",JSON.stringify(todos))
 
         
     }
@@ -143,6 +131,8 @@ function deleteTodo(e,id){
                 return todo
             }
         })
+        localStorage.setItem("todos",JSON.stringify(todos))
+        
         // renderTodo();
 }
 
@@ -157,4 +147,5 @@ function startEdit(id){
         todoInput.value = currentTodo.text;
         formBtn.textContent = "Update";
         todoInput.focus();
+        localStorage.setItem("todos",JSON.stringify(todos))
 }
